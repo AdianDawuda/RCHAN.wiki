@@ -41,7 +41,7 @@
 
 ### Work Breakdown Structure
 
-![Work Breakdown Structure](uploads/9f62eb90dde7a236890097fecfd79e6b/brave_PZE6qz64qb.png)
+![Work Breakdown Structure](https://github.com/AdianDawuda/RCHAN/blob/main/display%20images/wiki/wbs.png)
 ### Issues
 
 [Issue list (current issues)](https://git.sbg.ac.at/st22_512323/i3-project-st23-dawuda/-/issues)
@@ -61,7 +61,7 @@ The field of earth observation (EO) provides a growing amount of earth data, inc
 Cologne is chosen as the study area of this project, as over the past decades, Cologne’s population has seen a steady increase from 962,580 inhabitants in 1998 to 1,087,863 inhabitants in 2019 (Statistisches Bundesamt, 2023) (Figure 1). This population increase can serve as a proxy indicator for infrastructural growth, including the construction of new buildings and accompanying roads. The timeframe chosen to analyze changes is between the years 1998 and 2019.
 
 <figure>
-  <img src="uploads/97f6d82aa4ee161bde9a6f81524e88fb/pop.png">
+  <img src="https://github.com/AdianDawuda/RCHAN/blob/main/display%20images/wiki/cgnPop.png">
   <figcaption>Figure 1:  The city of Cologne's population development from 1996 to 2022 (Statistisches Bundesamt, 2023). X-Axis: Year. Y-Axis: Population. </figcaption>
 </figure>
 
@@ -80,7 +80,7 @@ As there is no labeled data available for the area of interest, the model is tra
 To apply the trained model to images of Cologne and conduct a change detection, a small dataset comprising five locations in Cologne is created (Figure 2). The areas of the five locations are 1: Lövenich, 2: Sürth, 3: Kalk, 4: Fühlingen, and 5: Worringen. For each location, two pairs of images each comprising an aerial image and a road mask are created. One for 1998 and one for 2019, resulting in 10 pairs of images in the Cologne dataset. The locations are chosen based on areas of suspected and confirmed road network expansion. The aerial imagery is obtained as open data provided by the state of Nordrhein-Westfalen in the form of an OGC WMS. This service offers historical digital imagery between the years of 1998 and 2020. No historical road data for the year 1998 could be found. Therefore, the target masks are created by manual delineation using the aerial imagery and OpenStreetMap data of persistent roads for reference. To improve the generalization performance of the model, the Cologne dataset is created in the same way described by Mnih (2013) for the creation of the Massachusetts training set (1500 × 1500 pixel images covering an area of 2.25 km²). This results in a 1-meter spatial resolution of the images. 
 
 <figure>
-  <img src="uploads/4acdcbdb8c03054f0b400a684af078af/brave_l82A2xXj0r.png">
+  <img src="https://github.com/AdianDawuda/RCHAN/blob/main/display%20images/wiki/locations.png">
   <figcaption>Figure 2: Cologne dataset comprising five locations. Column numbers indicate the location number. Top row: 1998. Bottom row: 2019. </figcaption>
 </figure>
 
@@ -103,7 +103,7 @@ Similarly, the model’s output is also postprocessed to obtain the predicted ta
 The U-Net is a popular CNN architecture, first implemented by Ronneberger et al. (2015) for biomedical image segmentation (Figure 3). The architecture consists of a contracting (encoder) and expansive (decoder) path (Ronneberger et al., 2015). The contracting path downsamples the input image to capture high-level features. The expansive path then upsamples the created feature maps, using skip connections from the contracting path to retain low-level features (Ronneberger et al., 2015; Zhang et al., 2017). The output is a segmentation of the same resolution as the input image.
 
 <figure>
-  <img src="uploads/ed64ef3a1912060dd41e6fc7147226aa/unet.png">
+  <img src="https://github.com/AdianDawuda/RCHAN/blob/main/display%20images/wiki/u-net.png">
   <figcaption>Figure 3: Original U-net Architecture. The blue boxes represent multi-channel feature maps, with the number of channels indicated on top. The size of each feature map is indicated at the bottom left corner of the box. The white boxes represent copied feature maps. Arrows indicate operations being performed. Image by Ronneberger et al. (2015). </figcaption>
 </figure>
 
@@ -171,12 +171,12 @@ Table 2: Hyperparameters of the best-performing model on the Cologne test set.
 Figure 4 shows the above model’s output segmentation for the entire Cologne dataset. The more accurate results of a high alpha model on the Massachusetts test data can be seen in Figure 5.
 
 <figure>
-  <img src="uploads/ff4b2b48e4f391399600aacd0f0301f5/brave_189JAt9ioL.png">
+  <img src="https://github.com/AdianDawuda/RCHAN/blob/main/display%20images/wiki/segmentations.png">
   <figcaption>Figure 4: Cologne dataset segmentation output. Column numbers indicate the location number. Top row: 1998. Bottom row: 2019. </figcaption>
 </figure>
 
 <figure>
-  <img src="uploads/cdef3eec441cf582fea0fae34b7e73b9/mass.png">
+  <img src="https://github.com/AdianDawuda/RCHAN/blob/main/display%20images/wiki/mass.png">
   <figcaption>Figure 5: Example of high accuracy on the Massachusetts test set. Left: Aerial image. Middle: OSM road delineation. Right: Model’s segmentation. </figcaption>
 </figure>
 
